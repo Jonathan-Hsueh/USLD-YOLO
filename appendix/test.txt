@@ -1,0 +1,21 @@
+model = SkinCancerClassifier(num_classes=4, attn=True, se=True, combined=True).to(device)
+
+from tensor_transform import (
+    get_original_img,
+    print_tensor_transform
+)
+
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+img_path = "../../public/images/melanoma.jpg"
+original_img, x = get_original_img(img_path, device)
+print_tensor_transform(x, original_img)
+
+model.eval()
+with torch.no_grad():
+    #logits, attn_logits, attention_map, fused_feature = model(x)
+    logits = model(x)
+    
+probabilities = F.softmax(logits, dim=1)
+print(probabilities)
+# It works! Hallelujah
+
